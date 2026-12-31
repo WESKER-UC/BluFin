@@ -1,0 +1,8 @@
+flask
+flask-sqlalchemy
+web3
+PyJWT[crypto]
+requests
+python-dotenv
+psycopg[binary]
+qrcode[pil]
