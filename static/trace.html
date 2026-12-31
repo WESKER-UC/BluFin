@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project BluFin · Scan a product</title>
+  <link rel="icon" type="image/png" href="/static/icon.png">
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <svg class="fin" viewBox="0 0 48 32" aria-hidden="true">
+        <path d="M6 28 Q12 12 42 2 Q34 14 38 28 Z" fill="#4fc3f7"/>
+        <path d="M2 28 Q24 22 46 28 L46 31 L2 31 Z" fill="#1976d2"/>
+      </svg>
+      <div>
+        <h1>Project BluFin <span class="by">by UCWS</span></h1>
+        <p>Public product check · scan a QR code to see the journey and its blockchain proof</p>
+      </div>
+    </div>
+    <a class="header-link" href="/">Back to app</a>
+  </header>
+
+  <main>
+    <section class="card" id="scan-card">
+      <h2>Find a product</h2>
+      <p class="hint">Scan the QR code on the product, upload a photo of it, or type a batch ID. No sign-in needed.</p>
+      <div class="scan-actions">
+        <button id="camera-btn" type="button">Scan with camera</button>
+        <button id="upload-btn" type="button">Upload QR image</button>
+        <input type="file" id="qr-file" accept="image/*" hidden>
+      </div>
+      <div id="camera-box" hidden>
+        <video id="camera-video" playsinline muted></video>
+        <button id="camera-stop" type="button">Stop camera</button>
+      </div>
+      <form id="manual-form" class="manual-form">
+        <input name="id" type="number" min="1" placeholder="Batch ID, e.g. 1" required>
+        <button>Look up</button>
+      </form>
+    </section>
+
+    <section class="card" id="product-card" hidden>
+      <h2 id="product-title"></h2>
+      <p id="product-meta" class="hint"></p>
+      <p id="product-reached"></p>
+      <button id="verify-btn" type="button">Verify on blockchain</button>
+      <div id="batch-verify"></div>
+      <div id="timeline"></div>
+      <div class="qr-box">
+        <div id="product-qr"></div>
+        <div>
+          <p class="hint">QR code for this product's public page — share or print it.</p>
+          <button id="qr-download" type="button">Download QR (PNG)</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="message"></div>
+
+  <div id="loader">
+    <div class="loader-box">
+      <img src="/static/load.png" alt="">
+      <p id="loader-text">Loading…</p>
+    </div>
+  </div>
+
+  <script defer src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+  <script defer src="/static/ui.js"></script>
+  <script defer src="/static/trace.js"></script>
+</body>
+</html>
