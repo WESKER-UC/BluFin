@@ -1,0 +1,11 @@
+{
+  "name": "foodtrace-read-cache",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "main": "index.js",
+  "dependencies": {
+    "node-appwrite": "^33.1.1",
+    "pg": "^8.23.1"
+  }
+}
